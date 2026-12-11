@@ -54,14 +54,14 @@ VITE_AMAP_SECURITY_CODE=...
 > GitHub Free 账号的 Pages 要求仓库为 public；本项目已开源，可以直接使用。
 
 1. 仓库 **Settings → Pages → Build and deployment**
-2. Source 选择 **GitHub Actions**
+2. Source 选择 **GitHub Actions**（必须先手动开启；workflow 里的 `GITHUB_TOKEN` 没有创建 Pages 站点的权限）
 3. 在 **Settings → Secrets and variables → Actions** 添加：
    - `VITE_AMAP_KEY`
    - `VITE_AMAP_SECURITY_CODE`
 4. 推到 `main` 后，`.github/workflows/deploy-demo.yml` 会自动构建并发布
 5. 首次发布完成后，在仓库主页右侧 **About → Website** 填入演示地址
 
-如果 `configure-pages` 无法自动开启 Pages，手动把 Source 改成 **GitHub Actions** 再重跑 workflow。
+如果第一次运行在 **Configure Pages** 步骤报 `Resource not accessible by integration`，就是 Pages 还没开启；按上面第 2 步开启后重新运行 workflow 即可。
 
 ## 绑定独立子域名（可选）
 
