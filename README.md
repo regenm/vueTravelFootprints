@@ -4,6 +4,21 @@
 
 Vue 3 前端 + Go 后端的多用户旅行足迹服务。在地图上记录去过的地方，用照片轮播重温旅途，并通过链接与好友共享同一张地图。
 
+## 在线演示
+
+纯静态 Demo（无需后端，数据只保存在浏览器本地）：
+
+**https://regenm.github.io/vueTravelFootprints/**
+
+- 自动登录演示账号，可体验地图、足迹增删改、图片轮播、筛选、行程、统计和共享页
+- 公开分享页示例：`https://regenm.github.io/vueTravelFootprints/#/s/demo`
+- 头像菜单 →「重置演示数据」可恢复初始示例
+- 部署与限制说明见 [docs/DEMO.md](./docs/DEMO.md)
+
+![静态演示](./assets/readmeImages/demo-preview.png)
+
+正式使用请部署完整前后端；演示站不包含真实家庭照片或足迹。
+
 ---
 
 ## 功能
@@ -160,6 +175,14 @@ npm run dev
 ```
 npm run build
 ```
+
+静态演示构建（无后端，用于 GitHub Pages）：
+
+```
+npm run build:demo
+```
+
+本地预览演示站：`npm run dev:demo`，详见 [docs/DEMO.md](./docs/DEMO.md)。
 
 ---
 

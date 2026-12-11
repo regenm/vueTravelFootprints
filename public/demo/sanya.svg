@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd9ef"/><stop offset="1" stop-color="#e8f7f5"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fc3c7"/><stop offset="1" stop-color="#1587a0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff2b8" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#fff2b8" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#fff2b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".44" r=".78">
+      <stop offset=".58" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".3"/>
+    </radialGradient>
+    
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter></defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+   <circle cx="960" cy="160" r="168" fill="url(#glow)"/><circle cx="960" cy="160" r="42" fill="#fff6c8"/>
+   <g fill="#fff" opacity="0.7">
+    <ellipse cx="240" cy="180" rx="150" ry="24"/><ellipse cx="340" cy="164" rx="110" ry="20"/>
+    <ellipse cx="900" cy="220" rx="180" ry="22"/><ellipse cx="790" cy="204" rx="110" ry="16"/>
+  </g>
+   <path d="M0 520 Q300 500 600 520 T1200 510 L1200 800 L0 800 Z" fill="#4fb9c4"/>
+   <path d="M0 600 Q300 580 600 600 T1200 590 L1200 800 L0 800 Z" fill="#2b98ae"/>
+   <path d="M0 700 Q300 660 600 700 T1200 690 L1200 800 L0 800 Z" fill="#f4e3c3"/>
+   <g stroke="#d6f4f1" stroke-width="3" opacity=".6">
+     <path d="M100 550 Q200 540 300 550"/><path d="M700 540 Q820 530 940 540"/><path d="M300 590 Q420 580 540 590"/>
+   </g>
+   <g transform="translate(170 720) scale(1.35 1.35)">
+    <path d="M0 0 C-10 -52 -2 -108 14 -158" stroke="#6b4a32" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <g fill="#2f7d5a">
+      <path d="M14 -158 C-30 -196 -76 -190 -104 -166 C-62 -178 -26 -174 14 -158 Z"/>
+      <path d="M14 -158 C0 -214 -28 -238 -58 -242 C-24 -216 -4 -190 14 -158 Z"/>
+      <path d="M14 -158 C42 -216 82 -228 112 -218 C74 -204 42 -184 14 -158 Z"/>
+      <path d="M14 -158 C64 -176 102 -160 118 -134 C84 -152 48 -156 14 -158 Z"/>
+      <path d="M14 -158 C-24 -146 -52 -120 -56 -92 C-30 -122 0 -142 14 -158 Z"/>
+    </g>
+    <circle cx="8" cy="-142" r="7" fill="#8a5a34"/><circle cx="26" cy="-138" r="7" fill="#8a5a34"/>
+  </g>
+   <g transform="translate(1000 740) scale(-1.15 1.15)">
+    <path d="M0 0 C-10 -52 -2 -108 14 -158" stroke="#6b4a32" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <g fill="#2f7d5a">
+      <path d="M14 -158 C-30 -196 -76 -190 -104 -166 C-62 -178 -26 -174 14 -158 Z"/>
+      <path d="M14 -158 C0 -214 -28 -238 -58 -242 C-24 -216 -4 -190 14 -158 Z"/>
+      <path d="M14 -158 C42 -216 82 -228 112 -218 C74 -204 42 -184 14 -158 Z"/>
+      <path d="M14 -158 C64 -176 102 -160 118 -134 C84 -152 48 -156 14 -158 Z"/>
+      <path d="M14 -158 C-24 -146 -52 -120 -56 -92 C-30 -122 0 -142 14 -158 Z"/>
+    </g>
+    <circle cx="8" cy="-142" r="7" fill="#8a5a34"/><circle cx="26" cy="-138" r="7" fill="#8a5a34"/>
+  </g>
+   <g fill="#fff8ec" opacity=".9">
+     <ellipse cx="460" cy="500" rx="55" ry="12"/><ellipse cx="520" cy="505" rx="40" ry="10"/>
+   </g>
+  <rect width="1200" height="800" fill="url(#vignette)"/>
+  <rect width="1200" height="800" filter="url(#grain)" opacity=".05"/>
+</svg>

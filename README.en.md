@@ -6,6 +6,21 @@
 
 A multi-user travel footprint service built with **Vue 3 + Go + SQLite**, using **AMap (高德地图)** for map rendering. Record the places you have visited, relive your trips through photo carousels, and share the same map with friends via links. It is designed for family travel records; the Chinese [README.md](./README.md) documents every feature in detail.
 
+## 🌐 Live Demo
+
+A pure static demo (no backend, data stored in your browser) is available at:
+
+**https://regenm.github.io/vueTravelFootprints/**
+
+- Auto sign-in as a demo user: map, marker CRUD, photo carousel, filters, trips, statistics, and shared maps
+- Public share example: `https://regenm.github.io/vueTravelFootprints/#/s/demo`
+- Reset the data from the avatar menu → **Reset demo data**
+- Deployment and limitations: [docs/DEMO.md](./docs/DEMO.md)
+
+![Static demo](./assets/readmeImages/demo-preview.png)
+
+The demo contains fictional data only. Deploy the full stack for real multi-user use.
+
 ---
 
 ## ✨ Features
@@ -77,6 +92,14 @@ Build for production:
 ```bash
 npm run build
 ```
+
+Static demo build (no backend, for GitHub Pages):
+
+```bash
+npm run build:demo
+```
+
+Local demo preview: `npm run dev:demo`. See [docs/DEMO.md](./docs/DEMO.md) for details.
 
 Production deployment is described in [deploy/README.md](./deploy/README.md).
 

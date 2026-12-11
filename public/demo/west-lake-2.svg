@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b7fa8"/><stop offset="1" stop-color="#e5a98c"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b7f96"/><stop offset="1" stop-color="#2f3b52"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffd39a" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#ffd39a" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ffd39a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx=".5" cy=".44" r=".78">
+      <stop offset=".58" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".3"/>
+    </radialGradient>
+    
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter></defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+   <circle cx="300" cy="250" r="136" fill="url(#glow)"/><circle cx="300" cy="250" r="34" fill="#ffe0ad"/>
+   <path d="M0 500 L180 410 L340 500 L520 380 L700 500 L880 420 L1040 500 L1200 430 L1200 620 L0 620 Z" fill="#4a5870"/>
+   <rect y="600" width="1200" height="200" fill="url(#water)"/>
+   <g opacity=".35" fill="#ffd39a">
+     <rect x="250" y="660" width="90" height="4"/><rect x="270" y="690" width="50" height="4"/>
+     <rect x="860" y="680" width="110" height="4"/>
+   </g>
+   <g transform="translate(760 690)">
+     <path d="M-150 0 Q0 44 150 0 L120 26 Q0 60 -120 26 Z" fill="#2c2a2d"/>
+     <rect x="-70" y="-28" width="140" height="28" rx="6" fill="#3d3838"/>
+     <circle cx="0" cy="-34" r="14" fill="#ffd39a" opacity=".9"/>
+     <line x1="80" y1="0" x2="120" y2="-150" stroke="#2c2a2d" stroke-width="5"/>
+   </g>
+   <g transform="translate(990 560) scale(0.9)">
+    <rect x="-7" y="-92" width="14" height="92" fill="#5b4a3f"/>
+    <path d="M-52 -86 Q0 -108 52 -86 L38 -72 Q0 -88 -38 -72 Z" fill="#8a4a34"/>
+    <rect x="-34" y="-72" width="68" height="7" fill="#d9a441" opacity=".8"/>
+    <rect x="-5" y="-136" width="10" height="64" fill="#5b4a3f"/>
+    <path d="M-44 -130 Q0 -150 44 -130 L32 -118 Q0 -132 -32 -118 Z" fill="#8a4a34"/>
+    <rect x="-28" y="-118" width="56" height="6" fill="#d9a441" opacity=".8"/>
+    <rect x="-4" y="-178" width="8" height="48" fill="#5b4a3f"/>
+    <path d="M-36 -172 Q0 -190 36 -172 L26 -162 Q0 -174 -26 -162 Z" fill="#8a4a34"/>
+    <line x1="0" y1="-178" x2="0" y2="-204" stroke="#d9a441" stroke-width="4"/>
+  </g>
+   <g fill="#d9e6e8" opacity=".5">
+     <circle cx="180" cy="180" r="2"/><circle cx="260" cy="120" r="2"/><circle cx="380" cy="200" r="1.6"/>
+     <circle cx="620" cy="140" r="2"/><circle cx="980" cy="170" r="1.8"/><circle cx="1090" cy="240" r="2"/>
+   </g>
+  <rect width="1200" height="800" fill="url(#vignette)"/>
+  <rect width="1200" height="800" filter="url(#grain)" opacity=".05"/>
+</svg>

@@ -1,11 +1,17 @@
 import axios from 'axios'
 import { TOKEN_KEY, USER_KEY } from '@/utils/constants'
-import { apiBaseURL } from '@/utils/env'
+import { apiBaseURL, isDemo } from '@/utils/env'
+import { demoAdapter } from '@/demo/adapter'
 
 const request = axios.create({
   baseURL: apiBaseURL(),
   timeout: 30000
 })
+
+// 纯静态演示：不请求后端，所有接口由浏览器内的 adapter 返回
+if (isDemo) {
+  request.defaults.adapter = demoAdapter
+}
 
 request.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY)

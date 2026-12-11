@@ -69,7 +69,7 @@ const auth = useAuthStore()
 
 const marker = computed(() => markers.selectedMarker)
 const meta = computed(() => getCategoryMeta(marker.value?.category))
-const canMutate = computed(() => marker.value && marker.value.userId === auth.user?.id)
+const canMutate = computed(() => marker.value && marker.value.userId === auth.user?.id && markers.canEdit)
 const canShare = computed(() => auth.isLoggedIn && canMutate.value)
 
 const previewOn = ref(false)

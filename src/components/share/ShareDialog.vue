@@ -129,6 +129,7 @@ import UserAvatar from '@/components/common/UserAvatar.vue'
 import { useAuthStore } from '@/stores/auth'
 import { useMarkersStore } from '@/stores/markers'
 import { useUiStore } from '@/stores/ui'
+import { isDemo } from '@/utils/env'
 
 const ui = useUiStore()
 const markers = useMarkersStore()
@@ -172,6 +173,9 @@ watch(
 )
 
 function linkOf(item) {
+  if (isDemo) {
+    return `${window.location.origin}${import.meta.env.BASE_URL}#/s/${item.token}`
+  }
   return `${window.location.origin}/s/${item.token}`
 }
 

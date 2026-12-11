@@ -21,7 +21,7 @@
 
     <section class="panel">
       <h2>欢迎回来</h2>
-      <p class="sub">使用管理员开通的账号登录。不能自行注册。</p>
+      <p class="sub">{{ isDemo ? '静态演示模式：任意账号密码都可以进入。' : '使用管理员开通的账号登录。不能自行注册。' }}</p>
 
       <el-form :model="form" @submit.prevent="submit">
         <el-form-item label="用户名或邮箱">
@@ -33,7 +33,7 @@
         <el-button type="primary" class="submit" :loading="loading" @click="submit">进入地图</el-button>
       </el-form>
 
-      <p class="demo">没有账号请联系管理员开通。</p>
+      <p class="demo">{{ isDemo ? '数据只保存在当前浏览器，可随时在右上角重置。' : '没有账号请联系管理员开通。' }}</p>
     </section>
   </div>
 </template>
@@ -43,14 +43,15 @@ import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { isDemo } from '@/utils/env'
 
 const auth = useAuthStore()
 const router = useRouter()
 const route = useRoute()
 const loading = ref(false)
 const form = reactive({
-  account: '',
-  password: ''
+  account: isDemo ? 'demo' : '',
+  password: isDemo ? 'demo' : ''
 })
 
 async function submit() {

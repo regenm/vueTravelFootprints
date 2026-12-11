@@ -1,5 +1,6 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { isDemo } from '@/utils/env'
 
 const routes = [
   {
@@ -23,7 +24,8 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  // GitHub Pages 不支持 SPA history 回退，演示站改用 hash 路由
+  history: isDemo ? createWebHashHistory(import.meta.env.BASE_URL) : createWebHistory(),
   routes
 })
 

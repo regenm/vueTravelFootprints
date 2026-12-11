@@ -11,6 +11,7 @@
           <small>{{ subtitle }}</small>
         </div>
       </div>
+      <el-tag v-if="isDemo" class="demo-tag" size="small" effect="plain" type="warning">静态演示</el-tag>
     </div>
 
     <div class="center">
@@ -62,6 +63,7 @@
               <el-dropdown-item @click="ui.tripsOpen = true">行程管理</el-dropdown-item>
               <el-dropdown-item v-if="auth.isAdmin" @click="ui.usersOpen = true">用户管理</el-dropdown-item>
               <el-dropdown-item v-if="auth.isAdmin" @click="onExport">导出备份</el-dropdown-item>
+              <el-dropdown-item v-if="isDemo" @click="onReset">重置演示数据</el-dropdown-item>
               <el-dropdown-item divided @click="onLogout">退出登录</el-dropdown-item>
             </el-dropdown-menu>
           </template>
@@ -75,13 +77,15 @@
 <script setup>
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 import { Menu, Plus, Search, Share } from '@element-plus/icons-vue'
 import UserAvatar from '@/components/common/UserAvatar.vue'
 import { exportBackup } from '@/api/auth'
+import { resetDemo } from '@/demo/session'
 import { useAuthStore } from '@/stores/auth'
 import { useMarkersStore } from '@/stores/markers'
 import { useUiStore } from '@/stores/ui'
+import { isDemo } from '@/utils/env'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -108,6 +112,19 @@ async function onExport() {
     ElMessage.success('备份已下载')
   } catch (err) {
     ElMessage.error(err.message || '导出失败')
+  }
+}
+
+async function onReset() {
+  try {
+    await ElMessageBox.confirm(
+      '将清空当前浏览器里的演示数据并恢复初始示例，确定继续？',
+      '重置演示数据',
+      { type: 'warning', confirmButtonText: '重置', cancelButtonText: '取消' }
+    )
+    resetDemo()
+  } catch {
+    // 用户取消
   }
 }
 </script>
@@ -142,6 +159,10 @@ async function onExport() {
   align-items: center;
   gap: 10px;
   cursor: pointer;
+}
+
+.demo-tag {
+  flex-shrink: 0;
 }
 
 .logo {
@@ -200,5 +221,9 @@ async function onExport() {
   .cat { display: none; }
   .search { width: 42vw; }
   .right :deep(.el-button span) { display: none; }
+}
+
+@media (max-width: 560px) {
+  .demo-tag { display: none; }
 }
 </style>

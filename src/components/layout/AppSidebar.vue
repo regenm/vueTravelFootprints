@@ -123,6 +123,10 @@
         </button>
       </section>
     </div>
+
+    <div v-if="isDemo" class="demo-note">
+      静态演示 · 数据只保存在当前浏览器
+    </div>
   </aside>
 </template>
 
@@ -136,6 +140,7 @@ import { useUiStore } from '@/stores/ui'
 import { groupMarkersByYear, monthDayOf } from '@/utils/format'
 import { resolveImageUrl } from '@/utils/image'
 import { getCategoryMeta } from '@/utils/constants'
+import { isDemo } from '@/utils/env'
 
 const route = useRoute()
 const router = useRouter()
@@ -370,6 +375,16 @@ onMounted(() => {
 
 .empty.slim {
   padding: 4px 10px 16px;
+}
+
+.demo-note {
+  margin: 0 16px 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--tf-paper);
+  color: var(--tf-ink-faint);
+  font-size: 11px;
+  text-align: center;
 }
 
 @media (max-width: 860px) {

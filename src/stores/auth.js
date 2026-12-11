@@ -1,7 +1,9 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import * as authApi from '@/api/auth'
+import { markDemoLoggedOut } from '@/demo/session'
 import { TOKEN_KEY, USER_KEY } from '@/utils/constants'
+import { isDemo } from '@/utils/env'
 
 function readUser() {
   try {
@@ -57,6 +59,7 @@ export const useAuthStore = defineStore('auth', () => {
     token.value = ''
     user.value = null
     persist()
+    if (isDemo) markDemoLoggedOut()
   }
 
   return {
