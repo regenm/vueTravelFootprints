@@ -4,9 +4,7 @@
 
 [![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
-A multi-user travel footprint service built with **Vue 3 + Go + SQLite**, using **AMap (高德地图)** for map rendering. Record the places you have visited, relive your trips through photo carousels, and share the same map with friends via links.
-
-This repository is a fork of [regenm/vueTravelFootprints](https://github.com/regenm/vueTravelFootprints), focused on family travel records. The Chinese [README.md](./README.md) documents every feature in detail.
+A multi-user travel footprint service built with **Vue 3 + Go + SQLite**, using **AMap (高德地图)** for map rendering. Record the places you have visited, relive your trips through photo carousels, and share the same map with friends via links. It is designed for family travel records; the Chinese [README.md](./README.md) documents every feature in detail.
 
 ---
 
@@ -21,13 +19,10 @@ This repository is a fork of [regenm/vueTravelFootprints](https://github.com/reg
 - 🔗 Shared maps: all or selected footprints, public links or invite-only
 - 🤝 Invite friends by username to view or co-edit the same map
 - 🌐 Public share pages can be viewed without logging in
-
-Additional features in this fork:
-
-- WGS-84 coordinate storage with on-the-fly GCJ-02 conversion for AMap
-- Automatic province/city/district lookup and visited-district highlighting
-- Trips, extended statistics (provinces / cities / trips)
-- Satellite layer toggle and one-click admin backup export
+- 🧭 WGS-84 coordinate storage with on-the-fly GCJ-02 conversion for AMap
+- 🗺️ Automatic province/city/district lookup and visited-district highlighting
+- ✈️ Trips, extended statistics (provinces / cities / trips)
+- 🛰️ Satellite layer toggle and one-click admin backup export
 
 ---
 
