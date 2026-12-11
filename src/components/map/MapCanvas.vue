@@ -84,6 +84,7 @@ let map = null
 let markerApps = []
 let amapMarkers = []
 let regionLayer = null
+let fittedSource = ''
 // 卫星影像 + 路网标注两层一起切，纯卫星图没有道路和地名文字
 const satelliteOn = ref(false)
 let satelliteLayers = []
@@ -243,6 +244,12 @@ watch(
   () => {
     renderMarkers()
     syncRegionLayer()
+    // 地图通常比足迹数据先初始化；等数据到达后按来源做一次自动取景
+    const sourceKey = `${markers.source}:${markers.currentShare?.share?.id || ''}`
+    if (markers.filteredMarkers.length && fittedSource !== sourceKey) {
+      fittedSource = sourceKey
+      fitAll()
+    }
   },
   { deep: true }
 )
