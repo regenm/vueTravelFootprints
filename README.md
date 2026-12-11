@@ -1,5 +1,7 @@
 # 旅迹 · 旅行足迹地图
 
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
 Vue 3 前端 + Go 后端的多用户旅行足迹服务。在地图上记录去过的地方，用照片轮播重温旅途，并通过链接与好友共享同一张地图。
 
 本仓库基于上游 [regenm/vueTravelFootprints](https://github.com/regenm/vueTravelFootprints) 二次开发，面向家庭旅行记录场景，新增功能见下一节。
@@ -65,16 +67,6 @@ Vue 3 前端 + Go 后端的多用户旅行足迹服务。在地图上记录去�
 #### 开发脚本
 
 - 根目录 `./dev.sh start|stop|restart|status|log` 一键启停前后端，端口读取 `.env`，可用 `BACKEND_PORT` / `FRONTEND_PORT` 覆盖
-
-- 登录后使用；未开放自行注册，账号只能由管理员创建
-- 个人头像与昵称，地图和共享页都会显示记录者
-- 搜索地点即可添加足迹，也可以点击地图选点
-- 分类、日期、旅行笔记、多图上传
-- 详情页图片轮播，点击可全屏预览
-- 时间线侧栏、搜索与分类筛选
-- 创建共享地图：全部或挑选部分足迹，公开链接或仅邀请
-- 按用户名邀请好友查看，也可一起在同一张地图上记录
-- 公开分享页无需登录即可浏览
 
 生产环境账号与启动方式见 `deploy/README.md` 和 `deploy/CREDENTIALS.txt`。
 
@@ -214,4 +206,17 @@ npm run build
 | 构建 | Vite |
 
 ---
+
+## 待办
+
+- [ ] **识别图片自带位置信息**：读取上传照片 EXIF 中的 GPS 坐标，自动填充足迹位置
+- [ ] **已添加图片补充位置信息**：支持为已上传的历史图片回填或编辑位置信息
+
+---
+
+## 许可证
+
+本项目基于 [GNU General Public License v3.0](./LICENSE) 开源。
+
+Copyright (C) 2025 regenm
 
