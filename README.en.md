@@ -15,7 +15,7 @@ A pure static demo (no backend, data stored in your browser) is available at:
 - Auto sign-in as a demo user: map, marker CRUD, photo carousel, filters, trips, statistics, and shared maps
 - Public share example: `https://regenm.github.io/vueTravelFootprints/#/s/demo`
 - Reset the data from the avatar menu → **Reset demo data**
-- Deployment and limitations: [docs/DEMO.md](./docs/DEMO.md)
+- Deployment and limitations: [doc/DEMO.md](./doc/DEMO.md)
 
 ![Static demo](./assets/readmeImages/demo-preview.png)
 
@@ -49,6 +49,7 @@ vueTravelFootprints/
 ├── backend-go/           # Go backend (net/http + SQLite)
 ├── assets/readmeImages/  # README screenshots
 ├── deploy/               # Production deployment files
+├── doc/                  # Demo deployment guide and archived notes
 ├── index.html
 └── package.json
 ```
@@ -99,7 +100,7 @@ Static demo build (no backend, for GitHub Pages):
 npm run build:demo
 ```
 
-Local demo preview: `npm run dev:demo`. See [docs/DEMO.md](./docs/DEMO.md) for details.
+Local demo preview: `npm run dev:demo`. See [doc/DEMO.md](./doc/DEMO.md) for details.
 
 Production deployment is described in [deploy/README.md](./deploy/README.md).
 
